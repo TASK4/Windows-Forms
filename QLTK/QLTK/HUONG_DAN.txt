@@ -1,0 +1,18 @@
+CÁCH CHẠY (Visual Studio 2022 trở lên, có .NET 8 SDK và SQL Server)
+
+1. Mở QLTK.sln, chờ NuGet tải gói (cần mạng).
+2. Mở Models/QLTKContext.cs, sửa Server trong chuỗi kết nối cho đúng máy.
+3. Tools > NuGet Package Manager > Package Manager Console:
+      Add-Migration InitialCreate
+      Update-Database
+   Lệnh đầu tạo thư mục Migrations (bắt buộc có khi nộp bài).
+4. Nhấn F5.
+
+Nếu database TestQLTK cũ đã tồn tại, hãy xóa nó (Drop-Database) trước khi Update-Database.
+
+NỘP BÀI: xóa thư mục bin, obj; nén cả thư mục thành MSSV_HoTen.zip.
+
+FILE THIẾT KẾ FORM
+  Forms/frmQuanLyGiaoDich.Designer.cs
+  Forms/frmSaoKe.Designer.cs
+(Vùng báo cáo trên frmSaoKe là panel pnlReport, ReportViewer được gắn vào khi chạy.)
