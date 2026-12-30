@@ -20,6 +20,7 @@ namespace QuanLyBanHang.Services
 
         public void AddSanPham(SanPham sp)
         {
+            PhienDangNhap.YeuCauQuanLy();
             using var db = new AppDbContext();
             if (db.SanPhams.Any(s => s.MaSP == sp.MaSP))
                 throw new InvalidOperationException($"Mã sản phẩm '{sp.MaSP}' đã tồn tại.");
@@ -35,6 +36,7 @@ namespace QuanLyBanHang.Services
 
         public void UpdateSanPham(SanPham sp)
         {
+            PhienDangNhap.YeuCauQuanLy();
             using var db = new AppDbContext();
             var entity = db.SanPhams.Find(sp.Id)
                          ?? throw new InvalidOperationException("Sản phẩm không còn tồn tại.");
@@ -55,6 +57,7 @@ namespace QuanLyBanHang.Services
 
         public void DeleteSanPham(int id)
         {
+            PhienDangNhap.YeuCauQuanLy();
             using var db = new AppDbContext();
             if (db.ChiTietDonHangs.Any(c => c.SanPhamId == id))
                 throw new InvalidOperationException("Sản phẩm đã có trong đơn hàng nên không thể xóa.");
@@ -166,6 +169,7 @@ namespace QuanLyBanHang.Services
         /// <summary>Hủy đơn: hoàn kho đúng số lượng của từng dòng chi tiết.</summary>
         public void HuyDonHang(int donHangId)
         {
+            PhienDangNhap.YeuCauQuanLy();
             using var db = new AppDbContext();
             using var tx = db.Database.BeginTransaction();
 

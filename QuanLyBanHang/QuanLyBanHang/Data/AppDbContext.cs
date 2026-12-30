@@ -14,6 +14,8 @@ namespace QuanLyBanHang.Data
         public DbSet<DonHang> DonHangs => Set<DonHang>();
         public DbSet<ChiTietDonHang> ChiTietDonHangs => Set<ChiTietDonHang>();
 
+        public DbSet<TaiKhoan> TaiKhoans => Set<TaiKhoan>();
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
@@ -22,6 +24,15 @@ namespace QuanLyBanHang.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<TaiKhoan>(e =>
+            {
+                e.Property(x => x.TenDangNhap).IsRequired().HasMaxLength(50);
+                e.HasIndex(x => x.TenDangNhap).IsUnique();
+                e.Property(x => x.MatKhauHash).IsRequired().HasMaxLength(200);
+                e.Property(x => x.HoTen).IsRequired().HasMaxLength(150);
+                e.Property(x => x.VaiTro).IsRequired().HasMaxLength(20);
+            });
+
             modelBuilder.Entity<SanPham>(e =>
             {
                 e.Property(x => x.MaSP).IsRequired().HasMaxLength(50);

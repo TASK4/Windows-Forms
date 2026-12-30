@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using QuanLyBanHang.Data;
 using QuanLyBanHang.Forms;
+using QuanLyBanHang.Services;
 
 namespace QuanLyBanHang
 {
@@ -25,7 +26,20 @@ namespace QuanLyBanHang
                 return;
             }
 
-            Application.Run(new FormChinh());
+            // Vòng lặp: đăng nhập -> form chính -> (đăng xuất thì quay lại đăng nhập)
+            var taiKhoanService = new TaiKhoanService();
+            while (true)
+            {
+                using (var dangNhap = new FormDangNhap(!taiKhoanService.CoTaiKhoan()))
+                {
+                    if (dangNhap.ShowDialog() != DialogResult.OK) return;
+                }
+
+                using var chinh = new FormChinh();
+                Application.Run(chinh);
+                PhienDangNhap.KetThuc();
+                if (!chinh.DangXuat) return;
+            }
         }
     }
 }
