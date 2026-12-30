@@ -22,6 +22,12 @@ namespace QuanLyBanHang.Forms
             Text = $"Quản Lý Bán Hàng - {nd?.HoTen} ({nd?.VaiTro})";
         }
 
+        private void mnuThongKe_Click(object sender, EventArgs e)
+        {
+            using var f = new FormThongKe();
+            f.ShowDialog(this);
+        }
+
         private void mnuQuanLyTaiKhoan_Click(object sender, EventArgs e)
         {
             using var f = new FormQuanLyTaiKhoan();

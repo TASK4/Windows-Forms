@@ -32,7 +32,21 @@ Sau đó nhấn F5. `Program.cs` cũng tự gọi `Database.Migrate()` mỗi l�
 | `Models/` | `SanPham`, `KhachHang`, `DonHang`, `ChiTietDonHang` |
 | `Data/AppDbContext.cs` | Cấu hình quan hệ 1 DonHang – nhiều ChiTietDonHang (Fluent API) |
 | `Services/BanHangService.cs` | Toàn bộ nghiệp vụ: CRUD, `TaoDonHang`, `HuyDonHang` |
-| `Forms/` | 5 Form, mỗi Form có `.cs` + `.Designer.cs` |
+| `Forms/` | 9 Form, mỗi Form có `.cs` + `.Designer.cs` |
+
+## Đăng nhập và phân quyền
+Lần chạy đầu tiên, ứng dụng yêu cầu tạo tài khoản **Quản lý**. Sau đó Quản lý tạo thêm tài khoản ở menu *Quản trị*.
+
+| Chức năng | Quản lý | Nhân viên |
+|---|---|---|
+| Tạo đơn, xem đơn, quản lý khách hàng, đổi mật khẩu | ✔ | ✔ |
+| Quản lý sản phẩm, hủy đơn | ✔ | ✘ |
+| Thống kê doanh thu, quản lý tài khoản | ✔ | ✘ |
+
+Mật khẩu được băm bằng PBKDF2-SHA256. Migration `ThemTaiKhoan` tạo bảng `TaiKhoans`.
+
+## Thống kê doanh thu
+Chọn khoảng ngày; xem doanh thu theo ngày/tháng, sản phẩm bán chạy, hàng sắp hết. Đơn đã hủy không được tính, doanh thu dùng đơn giá lúc bán.
 
 ## Điểm nghiệp vụ quan trọng
 1. **Đơn giá tại thời điểm bán**: `ChiTietDonHang.DonGiaLucBan` được lưu lúc tạo đơn; đổi giá sản phẩm sau đó không ảnh hưởng đơn cũ.
