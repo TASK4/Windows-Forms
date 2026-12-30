@@ -20,6 +20,10 @@ namespace QuanLyBanHang.Forms
             menuStrip1 = new MenuStrip();
             mnuTep = new ToolStripMenuItem();
             mnuThoat = new ToolStripMenuItem();
+            mnuDoiMatKhau = new ToolStripMenuItem();
+            mnuDangXuat = new ToolStripMenuItem();
+            mnuQuanTri = new ToolStripMenuItem();
+            mnuQuanLyTaiKhoan = new ToolStripMenuItem();
             mnuDanhMuc = new ToolStripMenuItem();
             mnuQuanLySanPham = new ToolStripMenuItem();
             mnuQuanLyKhachHang = new ToolStripMenuItem();
@@ -34,7 +38,7 @@ namespace QuanLyBanHang.Forms
             //
             // menuStrip1
             //
-            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuTep, mnuDanhMuc, mnuBanHang });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuTep, mnuDanhMuc, mnuBanHang, mnuQuanTri });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 24);
@@ -42,7 +46,7 @@ namespace QuanLyBanHang.Forms
             //
             // mnuTep
             //
-            mnuTep.DropDownItems.AddRange(new ToolStripItem[] { mnuThoat });
+            mnuTep.DropDownItems.AddRange(new ToolStripItem[] { mnuDoiMatKhau, mnuDangXuat, mnuThoat });
             mnuTep.Name = "mnuTep";
             mnuTep.Text = "Tệp";
             //
@@ -87,6 +91,30 @@ namespace QuanLyBanHang.Forms
             mnuDanhSachDonHang.Name = "mnuDanhSachDonHang";
             mnuDanhSachDonHang.Text = "Danh sách Đơn hàng";
             mnuDanhSachDonHang.Click += mnuDanhSachDonHang_Click;
+            //
+            // mnuDoiMatKhau
+            //
+            mnuDoiMatKhau.Name = "mnuDoiMatKhau";
+            mnuDoiMatKhau.Text = "Đổi mật khẩu";
+            mnuDoiMatKhau.Click += mnuDoiMatKhau_Click;
+            //
+            // mnuDangXuat
+            //
+            mnuDangXuat.Name = "mnuDangXuat";
+            mnuDangXuat.Text = "Đăng xuất";
+            mnuDangXuat.Click += mnuDangXuat_Click;
+            //
+            // mnuQuanLyTaiKhoan
+            //
+            mnuQuanLyTaiKhoan.Name = "mnuQuanLyTaiKhoan";
+            mnuQuanLyTaiKhoan.Text = "Quản lý Tài khoản";
+            mnuQuanLyTaiKhoan.Click += mnuQuanLyTaiKhoan_Click;
+            //
+            // mnuQuanTri
+            //
+            mnuQuanTri.DropDownItems.AddRange(new ToolStripItem[] { mnuQuanLyTaiKhoan });
+            mnuQuanTri.Name = "mnuQuanTri";
+            mnuQuanTri.Text = "Quản trị";
             //
             // pnlHeader
             //
@@ -137,6 +165,10 @@ namespace QuanLyBanHang.Forms
         private ToolStripMenuItem mnuBanHang;
         private ToolStripMenuItem mnuTaoDonHang;
         private ToolStripMenuItem mnuDanhSachDonHang;
+        private ToolStripMenuItem mnuDoiMatKhau;
+        private ToolStripMenuItem mnuDangXuat;
+        private ToolStripMenuItem mnuQuanTri;
+        private ToolStripMenuItem mnuQuanLyTaiKhoan;
         private Panel pnlHeader;
         private Label lblTieuDe;
     }
