@@ -19,6 +19,7 @@ namespace QuanLyBanHang.Forms
 
         private void FormDanhSachDonHang_Load(object sender, EventArgs e)
         {
+            btnHuyDon.Visible = PhienDangNhap.LaQuanLy;   // chỉ Quản lý được hủy đơn
             LoadDonHang(null);
         }
 
